@@ -1,0 +1,12 @@
+# Audit-tuned shellcheck. Drop into project root as .shellcheckrc, or reference via -P / external-sources.
+# Default severity is good; just tune a few common nits.
+
+# Allow source ./relative/path patterns
+external-sources=true
+
+# Enable optional checks that are worth it for audit
+enable=add-default-case
+enable=avoid-nullary-conditions
+enable=deprecate-which
+enable=quote-safe-variables
+enable=require-variable-braces

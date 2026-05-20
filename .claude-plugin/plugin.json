@@ -1,0 +1,8 @@
+{
+  "name": "claude-audit",
+  "version": "0.6.0",
+  "description": "Adversarial code audit framework with deterministic precheck, default config bootstrapping, cross-audit memory, and citation verification. /audit-init scaffolds; /audit-run drives the loop; /audit-status reports state; /audit-summary aggregates after completion. Per group: precheck → sonnet reviewer → opus prosecutor/defender/arbiter (with verify-citations.sh) → haiku slop-hunter → optional parallel cross-model council. Audit-only — never modifies audited code.",
+  "author": {"name": "Tako"},
+  "keywords": ["audit", "code-review", "adversarial", "ralph", "precheck", "cross-model", "council", "linters", "history", "delta", "citation-verification", "verification"],
+  "license": "MIT"
+}

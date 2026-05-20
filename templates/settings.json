@@ -1,0 +1,57 @@
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "model": "opus",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Task",
+      "TodoWrite",
+      "Edit(audit/**)",
+      "Write(audit/**)",
+      "Bash(rg:*)",
+      "Bash(fd:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(ls:*)",
+      "Bash(echo:*)",
+      "Bash(date:*)",
+      "Bash(mkdir -p audit:*)",
+      "Bash(touch audit:*)",
+      "Bash(find audit:*)",
+      "Bash(bash:*)"
+      <PER_REPO_GIT_ALLOWS>
+    ],
+    "deny": [
+      <PER_REPO_EDIT_WRITE_DENIES>
+      "Bash(rm:*)",
+      "Bash(rmdir:*)",
+      "Bash(mv:*)",
+      "Bash(cp:*)",
+      "Bash(dd:*)",
+      "Bash(chmod:*)",
+      "Bash(chown:*)",
+      "Bash(git -C * push:*)",
+      "Bash(git -C * commit:*)",
+      "Bash(git -C * reset:*)",
+      "Bash(git -C * checkout:*)",
+      "Bash(git -C * branch:*)",
+      "Bash(git -C * worktree:*)",
+      "Bash(git -C * tag:*)",
+      "Bash(git -C * stash:*)",
+      "Bash(git -C * rebase:*)",
+      "Bash(git -C * merge:*)",
+      "Bash(git -C * cherry-pick:*)",
+      "Bash(git -C * gc:*)",
+      "Bash(git -C * fetch:*)",
+      "Bash(git -C * pull:*)",
+      "WebSearch",
+      "WebFetch"
+    ]
+  }
+}

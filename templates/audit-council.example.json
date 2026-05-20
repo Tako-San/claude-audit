@@ -1,0 +1,36 @@
+{
+  "_comment": "Copy to <project>/.claude/audit-council.json to enable cross-model council. Remove _comment fields. Three member types: claude-teammate (different model tier), external-cli (any shell command), claude-skill (invoke a Claude command or slash command).",
+
+  "min_dissent_threshold": 2,
+  "timeout_seconds": 300,
+
+  "members": [
+    {
+      "name": "claude-sonnet-fresh",
+      "type": "claude-teammate",
+      "model": "sonnet",
+      "_comment": "Cheap second opinion from a different Claude model"
+    },
+    {
+      "name": "omc-critic",
+      "type": "claude-skill",
+      "command": "/oh-my-claudecode:critic",
+      "_comment": "Invoke an existing skill/command (e.g., from OMC, anthropics plugins) via claude -p"
+    },
+    {
+      "name": "deepseek-r1",
+      "type": "external-cli",
+      "command": "aichat -m openai-compatible:deepseek-reasoner",
+      "_comment": "Any shell command accepting prompt on stdin"
+    }
+  ],
+
+  "_command_examples": {
+    "aichat_deepseek": "aichat -m openai-compatible:deepseek-reasoner",
+    "aichat_qwen": "aichat -m openai-compatible:qwen3-max",
+    "llm_simon": "llm -m deepseek-chat",
+    "curl_openai_compat": "curl -s -X POST https://api.deepseek.com/v1/chat/completions -H \"Authorization: Bearer $DEEPSEEK_KEY\" -H \"Content-Type: application/json\" -d @-",
+    "ollama_local": "ollama run qwen2.5:32b",
+    "claude_with_skill": "claude -p (with prompt_prefix referencing the skill/command)"
+  }
+}

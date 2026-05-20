@@ -1,0 +1,14 @@
+# Audit-tuned bandit (security linter for Python).
+# Defaults are reasonable; this config tunes severity threshold and excludes false-positive-prone tests.
+
+skips:
+  - B101  # assert used — fine in tests
+  - B311  # random.random — not always crypto context
+
+exclude_dirs:
+  - tests
+  - test
+  - __pycache__
+
+severity: low      # report low+ severity findings
+confidence: low    # report low+ confidence findings (lower = more noise but more coverage)
